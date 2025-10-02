@@ -1,0 +1,95 @@
+<!-- {% extends 'base.html' %} -->
+{% load static %}
+
+<!-- {% block title %}Gazetalar{% endblock %} -->
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-success">📰 Gazetalar</h2>
+
+  <div id="newspapersCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      {% for newspapers in page_obj|slice:":"|make_list %}
+      {% empty %}
+      {% endfor %}
+
+      {% for chunk in page_obj|dictsort:"id"|slice:"0:" %}
+      {% endfor %}
+
+      {% for group in page_obj|slice:"0:" %}
+      {% endfor %}
+
+      {# Har 4ta gazeta uchun bitta carousel-item #}
+      {% for newspaper in page_obj %}
+        {% if forloop.first %}
+          <div class="carousel-item active">
+            <div class="row">
+        {% elif forloop.counter0|divisibleby:4 %}
+          </div></div>
+          <div class="carousel-item">
+            <div class="row">
+        {% endif %}
+
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 shadow-sm border-0 rounded-4">
+            {% if newspaper.cover %}
+              <img src="{{ newspaper.cover.url }}" class="card-img-top rounded-top-4" alt="{{ newspaper.name }}">
+            {% else %}
+              <img src="{% static 'images/no-cover.png' %}" class="card-img-top rounded-top-4" alt="No cover">
+            {% endif %}
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ newspaper.name }}</h5>
+              <p class="card-text text-muted">{{ newspaper.year }} | {{ newspaper.issue_number }}-son</p>
+              <a href="{% url 'newspaper_detail' newspaper.id %}" class="btn btn-success btn-sm rounded-pill px-3">
+                📖 Ko‘rish
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {% if forloop.last %}
+            </div>
+          </div>
+        {% endif %}
+      {% empty %}
+        <p class="text-center text-muted">Gazetalar hali qo‘shilmagan.</p>
+      {% endfor %}
+
+    </div>
+
+    <!-- Karusel boshqaruv tugmalari -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#newspapersCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Oldingi</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#newspapersCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Keyingi</span>
+    </button>
+  </div>
+
+  <!-- Sahifa pagination -->
+  <nav aria-label="Gazeta sahifalari" class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link text-success" href="?page={{ page_obj.previous_page_number }}">Oldingi</a></li>
+      {% else %}
+        <li class="page-item disabled"><a class="page-link">Oldingi</a></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+          <a class="page-link {% if page_obj.number == num %}bg-success border-success text-white{% else %}text-success{% endif %}" href="?page={{ num }}">{{ num }}</a>
+        </li>
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link text-success" href="?page={{ page_obj.next_page_number }}">Keyingi</a></li>
+      {% else %}
+        <li class="page-item disabled"><a class="page-link">Keyingi</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+{% endblock %}

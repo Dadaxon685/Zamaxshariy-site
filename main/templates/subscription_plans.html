@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">💎 Obuna rejalar</h2>
+  <a href="{% url 'books' %}"> Bosh sahifaga qaytish</a>
+  <div class="row">
+    {% for plan in plans %}
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+          <div class="card-body">
+            <h5 class="card-title">{{ plan.get_name_display }}</h5>
+            <p class="card-text">Narx: {{ plan.price }} so‘m</p>
+            <p class="card-text">Muddati: {{ plan.duration_days }} kun</p>
+            <a href="{% url 'subscribe' plan.id %}" class="btn btn-success">Obuna bo‘lish</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

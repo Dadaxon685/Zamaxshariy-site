@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ journal.name }} - Jurnal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6">
+      {% if journal.cover %}
+        <img src="{{ journal.cover.url }}" class="img-fluid rounded shadow-sm" alt="{{ journal.name }}">
+      {% else %}
+        <img src="{% static 'images/no-cover.png' %}" class="img-fluid rounded shadow-sm" alt="No cover">
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h2>{{ journal.name }}</h2>
+      <p><strong>Yil:</strong> {{ journal.year }}</p>
+      <p><strong>Soni:</strong> {{ journal.issue_number }}</p>
+
+      <a href="{% url 'home' %}" class="btn btn-secondary mt-3">⬅ Orqaga</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

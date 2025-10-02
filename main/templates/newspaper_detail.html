@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ newspaper.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2>{{ newspaper.name }}</h2>
+  <p><strong>Yil:</strong> {{ newspaper.year }}</p>
+  <p><strong>Soni:</strong> {{ newspaper.issue_number }}</p>
+
+  {% if newspaper.cover %}
+    <img src="{{ newspaper.cover.url }}" class="img-fluid rounded" alt="{{ newspaper.name }}">
+  {% endif %}
+
+  <a href="{% url 'home' %}" class="btn btn-secondary mt-3">⬅ Orqaga</a>
+</div>
+{% endblock %}

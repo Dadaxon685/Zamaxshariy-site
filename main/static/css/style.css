@@ -1,0 +1,357 @@
+/* Umumiy sahifa */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f9f9f9;
+}
+
+/* Grid tartibida chiqarish */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Har bir karta */
+.book-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Rasm */
+.book-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Kitob nomi */
+.book-card h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Muallif yoki boshqa ma'lumot */
+.book-card p {
+    margin: 3px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Tugma */
+.book-card button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.book-card button:hover {
+    background: #0056b3;
+}
+
+/* Pagination */
+.pagination {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 8px 12px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.pagination a:hover {
+    background: #0056b3;
+}
+
+.pagination span {
+    margin: 0 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* 📱 Telefon (max-width: 600px) */
+@media (max-width: 600px) {
+    .books-grid {
+        grid-template-columns: 1fr; /* bitta ustun */
+        padding: 10px;
+    }
+
+    .book-card img {
+        height: 200px; /* kichikroq ekran uchun rasm balandligi */
+    }
+
+    .book-card h3 {
+        font-size: 16px;
+    }
+
+    .book-card p {
+        font-size: 13px;
+    }
+}
+
+/* 📱➡️📲 Planshet (601px - 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr); /* ikki ustun */
+    }
+
+    .book-card img {
+        height: 240px;
+    }
+}
+
+/* 💻 Laptop va katta ekranlar (900px dan katta) */
+@media (min-width: 901px) {
+    .books-grid {
+        grid-template-columns: repeat(3, 1fr); /* uch ustun */
+    }
+}
+
+
+/* Umumiy sahifa */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f9f9f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: #007bff;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+}
+
+.navbar .logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li {
+    display: inline;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.navbar ul li a:hover {
+    background: #0056b3;
+}
+
+/* ===== GRID tartibida chiqarish (Books/Newspapers/Journals) ===== */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Har bir karta */
+.book-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Rasm */
+.book-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Kitob nomi */
+.book-card h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Muallif yoki boshqa ma'lumot */
+.book-card p {
+    margin: 3px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Tugma */
+.book-card button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.book-card button:hover {
+    background: #0056b3;
+}
+
+/* ===== PAGINATION ===== */
+.pagination {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 8px 12px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.pagination a:hover {
+    background: #0056b3;
+}
+
+.pagination span {
+    margin: 0 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* 📱 Telefon (max-width: 600px) */
+@media (max-width: 600px) {
+    /* Navbar */
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar ul li {
+        width: 100%;
+    }
+
+    .navbar ul li a {
+        display: block;
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Grid */
+    .books-grid {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .book-card img {
+        height: 200px;
+    }
+
+    .book-card h3 {
+        font-size: 16px;
+    }
+
+    .book-card p {
+        font-size: 13px;
+    }
+}
+
+/* 📲 Planshet (601px - 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .book-card img {
+        height: 240px;
+    }
+}
+
+/* 💻 Laptop va katta ekranlar (900px dan katta) */
+@media (min-width: 901px) {
+    .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

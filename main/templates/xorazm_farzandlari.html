@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Xorazm farzandlari</h1>
+        <p class="text-muted">Buyuk ajdodlarimizning hayoti va ijodi</p>
+    </div>
+
+    <div class="row g-5">
+        {% for ijodkor in ijodkorlar %}
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <!-- Rasm -->
+                    <img src="{{ ijodkor.photo.url }}" alt="{{ ijodkor.full_name }}"
+                         class="img-fluid rounded mb-4"
+                         style="max-height: 300px; object-fit: cover;">
+
+                    <!-- Ismi -->
+                    <h3 class="card-title fw-bold">{{ ijodkor.full_name }}</h3>
+
+                    <!-- Tug‘ilgan / Vafot yillari -->
+                    <h5 class="text-secondary mb-3">
+                        {{ ijodkor.get_life_years }}
+                    </h5>
+
+                    <!-- Biografiya -->
+                    <p class="card-text text-justify px-3" style="text-align: justify; line-height: 1.7;">
+                        {{ ijodkor.biography }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">Hozircha ijodkorlar qo‘shilmagan.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

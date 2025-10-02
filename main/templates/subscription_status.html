@@ -1,0 +1,20 @@
+<!-- {% extends 'base.html' %} -->
+{% block title %}Obuna holati{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">👤 Obuna holati</h2>
+  {% if subscription.active %}
+    <div class="alert alert-success">
+      Sizning obunangiz <b>{{ subscription.plan.get_name_display }}</b> rejasi bo‘yicha faol.
+      <br> Tugash sanasi: {{ subscription.end_date|date:"d-m-Y H:i" }}
+      <br>
+      <a href="{% url 'books' %}"> bosh sahifaga qaytish</a>
+    </div>
+  {% else %}
+    <div class="alert alert-warning">
+      Sizda faol obuna mavjud emas. <a href="{% url 'subscription_plans' %}">Obuna bo‘lish</a>
+      <!-- Zamaxshariy Admini bilan bog'laning va tolovni qiling keyin obuna faollashadi!! -->
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

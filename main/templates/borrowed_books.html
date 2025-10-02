@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Bron qilingan va olingan kitoblaringiz</h2>
+
+  {% if borrowed %}
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Kitob nomi</th>
+          <th>Olingan sana</th>
+          <th>Amal qilish muddati</th>
+          <th>Qaytarilgan</th>
+          <th>Jarima</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in borrowed %}
+          <tr>
+            <td>{{ b.reservation.book.title }}</td>
+            <td>{{ b.borrowed_at|date:"d.m.Y" }}</td>
+            <td>{{ b.due_date|date:"d.m.Y" }}</td>
+            <td>{% if b.returned %}✅{% else %}❌{% endif %}</td>
+            <td>
+              {% if b.fine_amount > 0 %}
+                <span class="text-danger">{{ b.fine_amount }} so‘m</span>
+              {% else %}
+                Jarima yo‘q
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Hozircha sizda bron qilingan yoki olingan kitob yo‘q.</p>
+  {% endif %}
+</div>
+{% endblock %}

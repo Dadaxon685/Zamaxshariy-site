@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}  
+
+{% block content %}
+<div class="container mt-5">
+  <!-- Sarlavha -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-success">📚 Kitoblar</h2>
+    <p class="text-muted">Kutubxonamizdagi barcha kitoblarni ko‘rishingiz mumkin</p>
+  </div>
+
+  <!-- Filtr va qidiruv -->
+  <div class="row g-3 mb-4">
+    <!-- Janr bo‘yicha filtr -->
+    <div class="col-12 col-md-6">
+      <form method="get" class="d-flex align-items-center">
+        <label class="me-2 fw-semibold text-success">Janr:</label>
+        <select name="genre" onchange="this.form.submit()" class="form-select border-success">
+          <option value="">Barcha janrlar</option>
+          {% for genre in genres %}
+            <option value="{{ genre.name }}" {% if request.GET.genre == genre.name %}selected{% endif %}>
+              {{ genre.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    <!-- Qidiruv -->
+    <div class="col-12 col-md-6">
+      <form method="get" class="d-flex">
+        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control border-success me-2" placeholder="Kitob qidirish...">
+        <button type="submit" class="btn btn-success">🔍</button>
+      </form>
+    </div>
+  </div>
+
+  {% if query %}
+    <h5 class="mb-3 text-success">🔍 Qidiruv natijasi: <em>{{ query }}</em></h5>
+  {% endif %}
+
+  <!-- Kitoblar ro‘yxati -->
+  <div class="row">
+    {% for book in page_obj %}
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+        <div class="card shadow-sm h-100 border-0 rounded-3">
+          {% if book.cover %}
+            <img src="{{ book.cover.url }}" class="card-img-top rounded-top" alt="{{ book.title }}">
+          {% else %}
+            <img src="{% static 'images/no-cover.png' %}" class="card-img-top rounded-top" alt="No cover">
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-success">{{ book.title }}</h5>
+            <p class="card-text text-muted">{{ book.author }}</p>
+
+            <div class="mt-auto">
+              <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-success btn-sm mb-2 w-100">Ko‘rish</a>
+              
+              <!-- ✅ Bron qilish POST -->
+              <form method="post" action="{% url 'reserve_book' book.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm w-100">Bron qilish</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted text-center">😔 Hech qanday kitob topilmadi.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}" 
+         class="btn btn-outline-success mb-2">⬅ Oldingi</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+
+    <span class="fw-semibold text-success mb-2">Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}" 
+         class="btn btn-outline-success mb-2">Keyingi ➡</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

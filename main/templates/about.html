@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Biz haqimizda{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h1 class="text-center display-5 fw-bold text-uppercase mb-4">MAHMUD ZAMAXSHARIY NOMIDAGI KUTUBXONA</h1>
+
+  <!-- Kutubxona rasmi -->
+  <div class="text-center mb-5">
+    <img src="{% static 'main/images/kutubxona_rasmi.jpg' %}" 
+         alt="Kutubxona rasmi" class="img-fluid rounded shadow" style="max-height:400px; width:auto;">
+  </div>
+
+  <h2 class="h4 fw-bold text-center mb-4">Xizmatlarimiz</h2>
+
+  {% for xizmat in xizmatlar %}
+  <div class="mb-5">
+    <h3 class="h5 fw-semibold">{{ xizmat.nomi }}</h3>
+    <div class="row g-3 mb-3">
+      {% if xizmat.rasm1 %}<div class="col-md-4"><img src="{{ xizmat.rasm1.url }}" class="img-fluid rounded"></div>{% endif %}
+      {% if xizmat.rasm2 %}<div class="col-md-4"><img src="{{ xizmat.rasm2.url }}" class="img-fluid rounded"></div>{% endif %}
+      {% if xizmat.rasm3 %}<div class="col-md-4"><img src="{{ xizmat.rasm3.url }}" class="img-fluid rounded"></div>{% endif %}
+    </div>
+    <p class="text-muted">{{ xizmat.tavsif }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

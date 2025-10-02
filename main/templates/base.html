@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Online Library{% endblock %}</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    /* Navbar ranglari */
+    .navbar-custom {
+      background-color: #198754; /* Yashil */
+    }
+    .navbar-custom .nav-link,
+    .navbar-custom .navbar-brand,
+    .navbar-custom .navbar-text {
+      color: #fff;
+    }
+    .navbar-custom .btn-outline-light {
+      border-color: #fff;
+      color: #fff;
+    }
+    .navbar-custom .btn-outline-light:hover {
+      background-color: #fff;
+      color: #198754;
+    }
+    .navbar-custom .btn-outline-danger {
+      border-color: #dc3545;
+      color: #fff;
+    }
+    .navbar-custom .btn-outline-danger:hover {
+      background-color: #dc3545;
+      color: #fff;
+    }
+    .badge-premium {
+      background-color: #198754;
+      color: #fff;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .badge-oddiy {
+      background-color: #fff;
+      color: #198754;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid #198754;
+      border-radius: 20px;
+    }
+
+    /* Hamburger tugma oq rangda ko‘rinishi uchun */
+    .navbar-toggler {
+      border-color: #fff;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30'
+      xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,1%29'
+      stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4
+      15h22M4 23h22'/ %3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body>
+  <!-- Messages -->
+  <div class="container mt-3">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert 
+                    {% if 'error' in message.tags %}alert-danger
+                    {% elif 'warning' in message.tags %}alert-warning
+                    {% elif 'success' in message.tags %}alert-success
+                    {% elif 'info' in message.tags %}alert-info
+                    {% else %}alert-secondary
+                    {% endif %} 
+                    alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" 
+         href="{% if user.is_authenticated %}{% url 'books' %}{% else %}{% url 'home' %}{% endif %}">
+        📚 Online Library
+      </a>
+
+      <!-- Mobil tugma -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menyu -->
+      <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+        {% if user.is_authenticated %}
+          <div class="d-flex align-items-center flex-column flex-lg-row">
+            <span class="navbar-text me-lg-3 mb-2 mb-lg-0 fw-bold text-center text-lg-start">
+              👤 <a href="{% url 'profile' %}" class="text-decoration-none text-white">
+                {{ user.username }}
+              </a>
+              {% if user.status == "premium" %}
+                <span class="badge-premium ms-2">🌟 Premium</span>
+              {% else %}
+                <span class="badge-oddiy ms-2">Oddiy</span>
+              {% endif %}
+            </span>
+
+            <a class="btn btn-outline-light me-lg-2 mb-2 mb-lg-0" href="{% url 'my_reservations' %}">🔖 Bronlarim</a>
+            <a class="btn btn-outline-danger me-lg-3 mb-2 mb-lg-0" href="{% url 'logout' %}">Profildan chiqish</a>
+          </div>
+        {% else %}
+          <div class="d-flex flex-column flex-lg-row">
+            <a class="btn btn-outline-light me-lg-2 mb-2 mb-lg-0" href="{% url 'login' %}">Kirish</a>
+            <a class="btn btn-outline-light border-2 mb-2 mb-lg-0" href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Asosiy content -->
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-12">
+        {% block content %}
+        {% endblock %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-light text-center py-3 mt-auto border-top">
+    <p class="mb-0">&copy; 2025 Online Library. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

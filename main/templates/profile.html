@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mening Profilim{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">👤 Profil sahifasi</h2>
+
+  <!-- Asosiy foydalanuvchi ma'lumotlari -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ user.username }}</h5>
+      <!-- <p><strong>Email:</strong> {{ user.email }}</p> -->
+      <p><strong>Ism:</strong> {{ user.first_name }}</p>
+      <p><strong>Familiya:</strong> {{ user.last_name }}</p>
+      <a href="{% url 'borrowed_books' %}"> Bron qilingan sanasini ko'rish</a>
+    </div>
+  </div>
+
+  {% if is_subscriber %}
+    <!-- Obunachilar uchun -->
+    <div class="alert alert-success">
+      ✅ Siz obunachisiz! <br>
+      <strong>Reja:</strong> {{ subscription.plan.get_name_display }} <br>
+      <strong>Holat:</strong> {% if subscription.active %} Faol {% else %} Tugagan {% endif %} <br>
+      <strong>Muddati:</strong> {{ subscription.start_date|date:"d.m.Y H:i" }} → {{ subscription.end_date|date:"d.m.Y H:i" }}
+    </div>
+
+    {% if warning %}
+      <div class="alert alert-warning">{{ warning }}</div>
+    {% endif %}
+
+    <!-- Joriy bron qilingan kitoblar -->
+    <h4 class="mt-4">📚 Bron qilingan kitoblar</h4>
+    {% if reservations %}
+      <ul class="list-group mb-4">
+        {% for r in reservations %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ r.book.title }}</strong> — {{ r.book.author }}
+              <br><small>Bron qilingan: {{ r.reserved_at|date:"d.m.Y H:i" }}</small>
+            </div>
+            <div>
+              <small>Muddati: {{ r.expires_at|date:"d.m.Y H:i" }}</small>
+              <!-- Qaytarish tugmasi (agar siz view yaratgan bo'lsangiz) -->
+              <form method="post" action="{% url 'cancel_reservation' r.id %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-danger mt-2">Qaytarish</button>
+              </form>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Hozircha faol bronlaringiz yo‘q.</p>
+    {% endif %}
+
+    <!-- O'qigan kitoblar tarixi -->
+    <h4 class="mt-4">📖 Kitoblar tarixi</h4>
+    {% if history %}
+      <ul class="list-group mb-4">
+        {% for h in history %}
+          <li class="list-group-item">
+            <strong>{{ h.book.title }}</strong> — {{ h.book.author }}
+            <br><small>Bron qilingan: {{ h.reserved_at|date:"d.m.Y" }} &nbsp; Muddati: {{ h.expires_at|date:"d.m.Y" }}</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Tarix mavjud emas.</p>
+    {% endif %}
+
+  {% else %}
+    <!-- Oddiy foydalanuvchi uchun -->
+    <div class="alert alert-secondary">
+      ℹ️ Siz oddiy foydalanuvchisiz. Qo‘shimcha imkoniyatlar uchun obuna bo‘ling.
+    </div>
+    <div class="alert-secondary">
+        <a href="{% url 'subscription_plans' %}"> Obuna bo'lish</a>
+
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

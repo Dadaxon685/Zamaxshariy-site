@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">🔖 Mening bronlarim</h2>
+        <a href="{% url 'books' %}"> Orqaga</a>
+
+  <ul class="list-group">
+    
+    {% for res in reservations %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ res.book.title }}</strong> — {{ res.book.author }}
+          <br>
+          <small>📅 {{ res.reserved_at|date:"d.m.Y H:i" }}</small>
+          {% if res.is_expired %}
+            <span class="badge bg-danger ms-2">Muddati tugagan</span>
+          {% elif res.is_active %}
+            <span class="badge bg-success ms-2">Faol</span>
+          {% endif %}
+        </div>
+        {% if res.is_active %}
+          <a href="{% url 'cancel_reservation' res.id %}" class="btn btn-sm btn-outline-danger">❌ Bekor qilish</a>
+        {% endif %}
+      </li>
+    {% empty %}
+      <p class="text-center text-muted">Sizda hali bron qilingan kitoblar yo‘q.</p>
+      <a href="{% url 'books' %}"> Orqaga</a>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
